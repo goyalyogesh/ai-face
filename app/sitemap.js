@@ -8,7 +8,9 @@ export default async function sitemap() {
   return [
     { url: SITE, changeFrequency: 'hourly', priority: 1 },
     { url: `${SITE}/news`, changeFrequency: 'hourly', priority: 0.9 },
+    { url: `${SITE}/canada`, changeFrequency: 'hourly', priority: 0.9 },
     { url: `${SITE}/about`, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
     ...news.map((n) => ({ url: `${SITE}/news/${n.slug}`, lastModified: n.date, priority: 0.7 })),
   ];
 }

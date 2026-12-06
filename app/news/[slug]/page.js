@@ -2,34 +2,44 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Meta } from '@/components/NewsCard';
 import { getNews, listNews } from '@/lib/news';
-import { SITE, NAME } from '@/lib/site';
+import { SITE, NAME, clip, pageMeta } from '@/lib/site';
 
 export const revalidate = 3600;
 
 export async function generateMetadata({ params }) {
   const item = await getNews((await params).slug);
   if (!item) return {};
-  return {
-    title: item.title,
-    description: item.summary.slice(0, 160),
-    alternates: { canonical: `/news/${item.slug}` },
-    openGraph: { type: 'article', title: item.title, description: item.summary, publishedTime: item.date },
-  };
+  const meta = pageMeta({ title: item.title, description: clip(item.summary), path: `/news/${item.slug}` });
+  meta.openGraph = { ...meta.openGraph, type: 'article', publishedTime: item.date, section: item.canadian ? 'Canada' : 'AI news', tags: item.topics };
+  return meta;
 }
 
 export default async function Story({ params }) {
   const item = await getNews((await params).slug);
   if (!item) notFound();
   const more = (await listNews({ limit: 5 })).filter((i) => i.slug !== item.slug).slice(0, 4);
-  const org = { '@type': 'Organization', name: NAME, url: SITE };
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: item.title, description: item.summary,
-    datePublished: item.date, mainEntityOfPage: `${SITE}/news/${item.slug}`, author: org, publisher: org,
-    isBasedOn: item.source.url,
-  };
+  const url = `${SITE}/news/${item.slug}`;
+  const org = { '@type': 'Organization', name: NAME, url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/apple-icon` } };
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'NewsArticle', headline: item.title.slice(0, 110), description: item.summary,
+      image: [`${url}/opengraph-image`], datePublished: item.date, dateModified: item.date,
+      mainEntityOfPage: url, url, author: org, publisher: org, inLanguage: 'en-CA',
+      articleSection: item.canadian ? 'Canada' : 'AI news', keywords: item.topics?.join(', '),
+      isBasedOn: { '@type': 'NewsArticle', url: item.source.url, publisher: { '@type': 'Organization', name: item.source.name } },
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'AI news', item: `${SITE}/news` },
+        { '@type': 'ListItem', position: 3, name: item.title, item: url },
+      ],
+    },
+  ];
   return (
     <article className="wrap narrow section story">
-      <p className="crumbs"><Link href="/news">← AI news</Link></p>
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/news">AI news</Link></nav>
       <Meta item={item} />
       <h1>{item.title}</h1>
       <p className="lede">{item.summary}</p>

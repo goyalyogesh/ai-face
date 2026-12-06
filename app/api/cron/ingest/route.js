@@ -3,6 +3,7 @@
 // The secret goes in a header, not the URL, so it never lands in access logs.
 import { timingSafeEqual } from 'node:crypto';
 import { runIngest } from '@/lib/ingest';
+import { pingIndexNow } from '@/lib/indexnow';
 import { revalidatePath } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,10 @@ export async function GET(request) {
   running = true;
   try {
     const report = await runIngest({ log: (m) => console.log(`[ingest] ${m}`) });
-    if (report.published.length) { revalidatePath('/'); revalidatePath('/news'); }
+    if (report.published.length) {
+      ['/', '/news', '/canada', '/sitemap.xml', '/news-sitemap.xml', '/feed.xml'].forEach((p) => revalidatePath(p));
+      await pingIndexNow(['/', '/news', ...report.slugs.map((s) => `/news/${s}`)]);
+    }
     return Response.json(report);
   } catch (e) {
     console.error('[ingest] failed', e);

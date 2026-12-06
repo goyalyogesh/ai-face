@@ -1,31 +1,14 @@
-import Link from 'next/link';
-import NewsCard from '@/components/NewsCard';
+import NewsList from '@/components/NewsList';
 import { listNews } from '@/lib/news';
+import { pageMeta } from '@/lib/site';
 
 export const revalidate = 300;
+export const metadata = pageMeta({
+  title: 'Latest AI news, in plain language',
+  description: 'The latest artificial intelligence news explained in plain language, with why each story matters to Canadians. Every summary links to its source.',
+  path: '/news',
+});
 
-export async function generateMetadata({ searchParams }) {
-  const canada = (await searchParams).filter === 'canada';
-  return {
-    title: canada ? 'Canadian AI news' : 'AI news',
-    description: canada
-      ? 'AI news from Canada in plain language: policy, startups, research and what it means for you.'
-      : 'The latest AI news in plain language, with why each story matters to Canadians.',
-    alternates: { canonical: canada ? '/news?filter=canada' : '/news' },
-  };
-}
-
-export default async function News({ searchParams }) {
-  const canada = (await searchParams).filter === 'canada';
-  const items = await listNews({ limit: 60, canadian: canada });
-  return (
-    <section className="wrap section">
-      <h1 className="page-title">{canada ? 'Canadian AI news' : 'AI news'}</h1>
-      <p className="tabs">
-        <Link href="/news" aria-current={!canada ? 'page' : undefined}>All</Link>
-        <Link href="/news?filter=canada" aria-current={canada ? 'page' : undefined}>Canada</Link>
-      </p>
-      {items.length ? <div className="list">{items.map((i) => <NewsCard key={i.slug} item={i} />)}</div> : <p>No stories yet.</p>}
-    </section>
-  );
+export default async function News() {
+  return <NewsList current="all" title="AI news" intro="The latest AI stories, summarized in plain language with a note on why each one matters." items={await listNews({ limit: 60 })} />;
 }

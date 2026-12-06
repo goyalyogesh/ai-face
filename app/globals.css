@@ -101,6 +101,17 @@ nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--i
 .prose h2 { font-size: 26px; margin: 32px 0 10px; }
 .prose li { margin: 6px 0; }
 
+/* Consent banner */
+.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 22, 31, 0.18); padding: 16px 18px; z-index: 20; display: flex; gap: 16px; align-items: center; font-size: 15px; }
+.consent p { margin: 0; }
+.consent-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn, .btn-ghost { font: 600 15px var(--sans); border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--ink); }
+.btn { background: var(--ink); color: #fff; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.link-btn { background: none; border: 0; padding: 0; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.page-intro { color: var(--ink-2); margin: 0 0 16px; max-width: 680px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
 /* Footer */
 .site-footer { background: var(--ink); color: #b9bcc8; font-size: 15px; padding: 36px 0; }
 .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
@@ -119,4 +130,5 @@ nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--i
   .coming-grid, .foot { grid-template-columns: 1fr; }
   .card-lead { padding: 20px; }
   .hero { padding: 40px 0 44px; }
+  .consent { flex-direction: column; align-items: stretch; }
 }

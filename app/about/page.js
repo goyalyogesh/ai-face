@@ -1,10 +1,10 @@
-import { COMING, NAME } from '@/lib/site';
+import { COMING, NAME, pageMeta } from '@/lib/site';
 
-export const metadata = {
+export const metadata = pageMeta({
   title: 'About and editorial policy',
   description: `What ${NAME} is, how news is chosen and summarized, and how AI is used on this site.`,
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 export default function About() {
   return (

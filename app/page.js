@@ -36,7 +36,7 @@ export default async function Home() {
                   <p>{i.source.name}</p>
                 </article>
               )) : <p>No Canadian stories yet.</p>}
-              <p><Link className="more" href="/news?filter=canada">More Canadian AI news →</Link></p>
+              <p><Link className="more" href="/canada">More Canadian AI news →</Link></p>
             </aside>
           </div>
         </section>

@@ -81,7 +81,17 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 | AI keyword filter, limits | `lib/ingest.js` |
 | Styles | `app/globals.css` |
 
-## 6. Rules agreed with the owner
+## 6. SEO
+
+- Settings in `lib/site.js`: `GA_ID` (Google Analytics 4, empty = off), `GOOGLE_VERIFICATION` (Search Console HTML tag; not needed with DNS verification), `CONTACT_EMAIL`, `INDEXNOW_KEY` (matches `public/<key>.txt`).
+- Every page uses `pageMeta()` for title, description, canonical, Open Graph and X tags.
+- Share images are generated: `app/opengraph-image.js` (site) and `app/news/[slug]/opengraph-image.js` (each story).
+- Structured data: Organization + WebSite (layout), NewsArticle + BreadcrumbList (story pages).
+- `/sitemap.xml` (all pages), `/news-sitemap.xml` (Google News, last 2 days), `/feed.xml` (RSS), `robots.txt` lists both sitemaps.
+- After each ingest run with new stories, the cron route refreshes cached pages and pings IndexNow (Bing and others).
+- Analytics uses Google Consent Mode v2: denied by default, granted only when the visitor clicks Accept. Keep `/privacy` in step with any tracking change.
+
+## 7. Rules agreed with the owner
 
 - Canadian focus; plain language; Canadian spelling.
 - Summaries in our own words with a link to the source; never republish articles.
@@ -89,12 +99,13 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 - Fact-checks about real people or companies are never auto-published.
 - Show a local preview before large changes go live.
 
-## 7. History
+## 8. History
 
-- 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job.
+- 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job. Then an SEO pass: share images, structured data, /canada page, news sitemap, RSS, IndexNow, privacy policy, consent-based analytics.
 
-## 8. Open items
+## 9. Open items
 
 - Rotate the Anthropic API key (it was shared in a chat) and update `.env.local` and the Hostinger environment variables.
-- Google Search Console: verify aiface.ca and submit the sitemap.
+- Google Search Console: verify aiface.ca, submit `/sitemap.xml` and `/news-sitemap.xml`.
+- Add GA4 ID (`GA_ID`) and a public contact email (`CONTACT_EMAIL`) in `lib/site.js`, then redeploy.
 - Phase 2: events and weekly digest / newsletter.
