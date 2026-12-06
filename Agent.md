@@ -55,6 +55,22 @@ npm run build                 # must pass before publishing
 
 One-time backfill: `INGEST_MAX_AGE_HOURS=168 INGEST_MAX_PER_RUN=40 npm run ingest`.
 
+### Publishing
+
+A git push does **not** publish. Deploy a clean copy of the committed code (keeps `data/`, `.next/` and secrets out):
+
+```bash
+rm -rf /tmp/aiface-deploy && mkdir /tmp/aiface-deploy && git archive HEAD | tar -x -C /tmp/aiface-deploy
+```
+
+Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type `nodejs`, appType `next`, nodeVersion 22, packageManager `npm`, buildScript `build`, outputDirectory `.next`, and a `message`. Poll `hosting_get-deployment` until completed, then check the live pages.
+
+### Live setup (Hostinger account u178721135, order 1010489094)
+
+- WordPress at `https://aiface.ca/cms` (admin user `thegoyalyogesh`); application password named `aiface-ingest` is used by the pipeline. Revoke or replace it in WordPress under Users → Profile → Application Passwords.
+- Node.js environment variables are set in Hostinger (full replace via `hosting_nodejs_replace-environment-variables`; values are masked on read).
+- Cron job `15 */3 * * *` calls the ingest endpoint with the Bearer secret. Last output: `hosting_cron-jobs_output`.
+
 ## 5. Where to change things
 
 | What | Where |
@@ -75,4 +91,10 @@ One-time backfill: `INGEST_MAX_AGE_HOURS=168 INGEST_MAX_PER_RUN=40 npm run inges
 
 ## 7. History
 
-- 6 December 2026: project started; phase 1 built (site, pipeline, local backfill of 17 stories). Not yet deployed.
+- 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job.
+
+## 8. Open items
+
+- Rotate the Anthropic API key (it was shared in a chat) and update `.env.local` and the Hostinger environment variables.
+- Google Search Console: verify aiface.ca and submit the sitemap.
+- Phase 2: events and weekly digest / newsletter.
