@@ -1,5 +1,7 @@
 // Called on a schedule (Hostinger cron job) to fetch and publish news:
-//   curl -s "https://aiface.ca/api/cron/ingest?key=$CRON_SECRET"
+//   curl -s -H "Authorization: Bearer $CRON_SECRET" https://aiface.ca/api/cron/ingest
+// The secret goes in a header, not the URL, so it never lands in access logs.
+import { timingSafeEqual } from 'node:crypto';
 import { runIngest } from '@/lib/ingest';
 import { revalidatePath } from 'next/cache';
 
@@ -9,8 +11,9 @@ export const maxDuration = 300;
 let running = false;
 
 export async function GET(request) {
-  const key = new URL(request.url).searchParams.get('key');
-  if (!process.env.CRON_SECRET || key !== process.env.CRON_SECRET) {
+  const got = Buffer.from((request.headers.get('authorization') || '').replace(/^Bearer /, ''));
+  const want = Buffer.from(process.env.CRON_SECRET || '');
+  if (!want.length || got.length !== want.length || !timingSafeEqual(got, want)) {
     return Response.json({ error: 'unauthorized' }, { status: 401 });
   }
   if (running) return Response.json({ error: 'already running' }, { status: 409 });

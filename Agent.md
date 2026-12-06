@@ -17,7 +17,7 @@ Roadmap:
 ```
 aiface.ca (Hostinger)
   |-- /                 Next.js 16 app (App Router, React 19, Node 22)
-  |-- /api/cron/ingest  news pipeline, called by a Hostinger cron job with ?key=CRON_SECRET
+  |-- /api/cron/ingest  news pipeline, called by a Hostinger cron job with header "Authorization: Bearer CRON_SECRET"
   |-- /cms              WordPress, headless: stores news posts; later, drafts to approve
 ```
 
