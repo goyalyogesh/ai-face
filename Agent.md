@@ -106,6 +106,6 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 ## 9. Open items
 
 - Rotate the Anthropic API key (it was shared in a chat) and update `.env.local` and the Hostinger environment variables.
-- Google Search Console: verify aiface.ca, submit `/sitemap.xml` and `/news-sitemap.xml`.
+- Google Search Console: verified by DNS TXT record (added 6 December 2026; do not remove). Submit `/sitemap.xml` and `/news-sitemap.xml`.
 - Add a public contact email (`CONTACT_EMAIL`) in `lib/site.js`, then redeploy.
 - Phase 2: events and weekly digest / newsletter.
