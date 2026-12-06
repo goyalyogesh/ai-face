@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import NewsCard from '@/components/NewsCard';
 import { listNews } from '@/lib/news';
-import { TAGLINE, COMING } from '@/lib/site';
+import { TAGLINE, SECTIONS, formatDay } from '@/lib/site';
+import { upcomingEvents } from '@/lib/events';
 
 export const revalidate = 300;
 
 export default async function Home() {
-  const [latest, canada] = await Promise.all([listNews({ limit: 13 }), listNews({ limit: 4, canadian: true })]);
+  const [latest, canada, events] = await Promise.all([listNews({ limit: 13 }), listNews({ limit: 4, canadian: true }), upcomingEvents(3)]);
   const [lead, ...rest] = latest;
 
   return (
@@ -37,6 +38,23 @@ export default async function Home() {
                 </article>
               )) : <p>No Canadian stories yet.</p>}
               <p><Link className="more" href="/canada">More Canadian AI news →</Link></p>
+              {events.length > 0 && (
+                <>
+                  <h2 className="section-title side-gap">Upcoming events</h2>
+                  {events.map((e) => (
+                    <article key={e.slug} className="side-item">
+                      <h3><Link href={`/events/${e.slug}`}>{e.title}</Link></h3>
+                      <p>{formatDay(e.meta.start)} · {e.meta.city}</p>
+                    </article>
+                  ))}
+                  <p><Link className="more" href="/events">All events →</Link></p>
+                </>
+              )}
+              <div className="side-cta">
+                <h2>Heard a claim about AI?</h2>
+                <p>Check it against real sources in seconds.</p>
+                <Link className="btn" href="/fact-check">Check a claim</Link>
+              </div>
             </aside>
           </div>
         </section>
@@ -46,10 +64,10 @@ export default async function Home() {
 
       <section className="coming">
         <div className="wrap">
-          <h2 className="section-title">Coming to AI Face</h2>
+          <h2 className="section-title">Explore AI Face</h2>
           <div className="coming-grid">
-            {COMING.map((c) => (
-              <div key={c.title} className="coming-card"><h3>{c.title}</h3><p>{c.text}</p></div>
+            {SECTIONS.map((c) => (
+              <Link key={c.href} href={c.href} className="coming-card section-card"><h3>{c.title} →</h3><p>{c.text}</p></Link>
             ))}
           </div>
         </div>

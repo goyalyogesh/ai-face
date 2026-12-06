@@ -1,0 +1,17 @@
+// Content helpers, run locally with the live WordPress credentials in .env.local:
+//   npm run content -- guides ["topic" ...]   draft Learn guides (default: starter topics)
+//   npm run content -- tools ["Tool name" ...] research and draft tool entries (default: starter list)
+//   npm run content -- factcheck "claim"       draft a fact-check article
+//   npm run content -- events                  find and publish upcoming events now
+import { draftGuides, STARTER_TOPICS } from '../lib/learn.js';
+import { draftTools, STARTER_TOOLS } from '../lib/tools.js';
+import { draftFactCheck } from '../lib/factcheck.js';
+import { runEvents } from '../lib/events.js';
+
+const [cmd, ...args] = process.argv.slice(2);
+const log = (m) => console.log(m);
+if (cmd === 'guides') console.log(await draftGuides(args.length ? args : STARTER_TOPICS, log));
+else if (cmd === 'tools') console.log(await draftTools(args.length ? args : STARTER_TOOLS, log));
+else if (cmd === 'factcheck' && args[0]) console.log(await draftFactCheck(args.join(' ')));
+else if (cmd === 'events') console.log(JSON.stringify(await runEvents({ log }), null, 2));
+else console.log('usage: npm run content -- guides|tools|factcheck "claim"|events');

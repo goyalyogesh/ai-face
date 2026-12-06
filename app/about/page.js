@@ -1,4 +1,4 @@
-import { COMING, NAME, CONTACT_EMAIL, pageMeta } from '@/lib/site';
+import { SECTIONS, NAME, CONTACT_EMAIL, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'About and editorial policy',
@@ -22,13 +22,18 @@ export default function About() {
       </ul>
 
       <h2>Use of AI on this site</h2>
-      <p>News summaries are produced automatically with AI assistance and checked regularly by a person. AI can make mistakes. If you spot an error, please tell us and we will correct it.</p>
+      <ul>
+        <li><strong>News</strong> and <strong>events</strong> are found and summarized automatically with AI assistance, and checked regularly by a person. Each event link is verified before it is listed.</li>
+        <li><strong>Learn guides</strong>, <strong>tool entries</strong> and <strong>fact-check articles</strong> are drafted with AI assistance and published only after a person has reviewed them.</li>
+        <li>The <strong>Check a claim</strong> tool answers instantly using AI and web search. Its answers are not reviewed by a person, so always look at the sources it lists.</li>
+      </ul>
+      <p>AI can make mistakes. If you spot an error, please tell us and we will correct it.</p>
 
       <h2>Contact</h2>
       <p>Corrections, questions or suggestions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
-      <h2>What is coming</h2>
-      <ul>{COMING.map((c) => <li key={c.title}><strong>{c.title}:</strong> {c.text}</li>)}</ul>
+      <h2>What you will find here</h2>
+      <ul>{SECTIONS.map((c) => <li key={c.title}><a href={c.href}><strong>{c.title}</strong></a>: {c.text}</li>)}</ul>
 
       <h2>Not advice</h2>
       <p>Content on {NAME} is general information, not legal, financial, medical or professional advice.</p>

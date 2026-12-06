@@ -103,8 +103,22 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 
 - 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job. Then an SEO pass: share images, structured data, /canada page, news sitemap, RSS, IndexNow, privacy policy, consent-based analytics. GA4 (G-MNVBTGCZ80) enabled.
 
+## 8b. Sections (added 6 December 2026)
+
+| Section | Code | How content arrives | Published |
+|---|---|---|---|
+| Learn `/learn` | `lib/learn.js` | `npm run content -- guides ["topic"]` (Claude writes) | Draft: owner publishes in WordPress |
+| Tools `/tools` | `lib/tools.js` | `npm run content -- tools ["Name"]` (Claude + web search, grounded sources only) | Draft: owner publishes |
+| Events `/events` | `lib/events.js` | Weekly cron `GET /api/cron/events` (Bearer CRON_SECRET), or `npm run content -- events` | Automatic, after checks (AI main topic, date window, URL from search results, page mentions event) |
+| Fact-check `/fact-check` | `lib/factcheck.js` | Public tool `POST /api/check` (instant, not stored). Articles: `npm run content -- factcheck "claim"` | Tool: instant. Articles: draft, owner publishes |
+
+- All sections are WordPress posts in categories Learn / Events / Tools / Fact-check (`lib/content.js`); structured data lives in a `<div class="aiface-meta" data-json>` block.
+- `/api/check` limits: `FACTCHECK_PER_HOUR` (default 5 per IP), `FACTCHECK_DAILY_LIMIT` (default 100 site-wide), 24-hour cache, honeypot. In-memory, so it resets on restart.
+- To publish a draft: WordPress admin → Posts → Drafts → open → Publish. Pages refresh within 5 minutes.
+
 ## 9. Open items
 
 - Rotate the Anthropic API key (it was shared in a chat) and update `.env.local` and the Hostinger environment variables.
 - Google Search Console: verified by DNS TXT record (added 6 December 2026; do not remove). Submit `/sitemap.xml` and `/news-sitemap.xml`.
-- Phase 2: events and weekly digest / newsletter.
+- Review and publish the Learn guides, Tools entries in WordPress drafts.
+- Phase 3: weekly digest / newsletter.
