@@ -1,4 +1,4 @@
-import { COMING, NAME, pageMeta } from '@/lib/site';
+import { COMING, NAME, CONTACT_EMAIL, pageMeta } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'About and editorial policy',
@@ -23,6 +23,9 @@ export default function About() {
 
       <h2>Use of AI on this site</h2>
       <p>News summaries are produced automatically with AI assistance and checked regularly by a person. AI can make mistakes. If you spot an error, please tell us and we will correct it.</p>
+
+      <h2>Contact</h2>
+      <p>Corrections, questions or suggestions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
       <h2>What is coming</h2>
       <ul>{COMING.map((c) => <li key={c.title}><strong>{c.title}:</strong> {c.text}</li>)}</ul>
