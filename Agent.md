@@ -101,11 +101,11 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 
 ## 8. History
 
-- 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job. Then an SEO pass: share images, structured data, /canada page, news sitemap, RSS, IndexNow, privacy policy, consent-based analytics.
+- 6 December 2026: project started; phase 1 built (site, pipeline, 7-day backfill of 17 stories). Launched on Hostinger the same day: headless WordPress at /cms, Next.js app, environment variables, 3-hourly cron job. Then an SEO pass: share images, structured data, /canada page, news sitemap, RSS, IndexNow, privacy policy, consent-based analytics. GA4 (G-MNVBTGCZ80) enabled.
 
 ## 9. Open items
 
 - Rotate the Anthropic API key (it was shared in a chat) and update `.env.local` and the Hostinger environment variables.
 - Google Search Console: verify aiface.ca, submit `/sitemap.xml` and `/news-sitemap.xml`.
-- Add GA4 ID (`GA_ID`) and a public contact email (`CONTACT_EMAIL`) in `lib/site.js`, then redeploy.
+- Add a public contact email (`CONTACT_EMAIL`) in `lib/site.js`, then redeploy.
 - Phase 2: events and weekly digest / newsletter.
