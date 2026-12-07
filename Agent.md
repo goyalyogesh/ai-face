@@ -113,7 +113,7 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 | Fact-check `/fact-check` | `lib/factcheck.js` | Public tool `POST /api/check` (instant, not stored). Articles: `npm run content -- factcheck "claim"` | Tool: instant. Articles: draft, owner publishes |
 
 - All sections are WordPress posts in categories Learn / Events / Tools / Fact-check (`lib/content.js`); structured data lives in a `<div class="aiface-meta" data-json>` block.
-- `/api/check` limits: `FACTCHECK_PER_HOUR` (default 5 per IP), `FACTCHECK_DAILY_LIMIT` (default 100 site-wide), 24-hour cache, honeypot. In-memory, so it resets on restart.
+- `/api/check` uses Claude Haiku 5.5 (`CLAUDE_FAST_MODEL`), at most 3 searches: about US$0.02–0.04 per check (mostly the US$0.01-per-search fee). Drafted fact-check articles still use Opus. Limits: `FACTCHECK_PER_HOUR` (default 5 per IP), `FACTCHECK_DAILY_LIMIT` (default 100 site-wide), 24-hour cache, honeypot. In-memory, so it resets on restart.
 - To publish a draft: WordPress admin → Posts → Drafts → open → Publish. Pages refresh within 5 minutes.
 
 ## 9. Open items
