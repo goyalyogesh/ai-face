@@ -17,8 +17,16 @@ export default function CheckForm() {
     const website = e.currentTarget.elements.website?.value || '';
     setState({ status: 'loading' });
     try {
-      const res = await fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claim, website }) });
-      const data = await res.json();
+      let res = await fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claim, website }) });
+      let data = await res.json();
+      // Checks run in the background: poll until the result is ready (up to about 2.5 minutes).
+      const id = data.id;
+      for (let i = 0; res.ok && data.status === 'running'; i++) {
+        if (i >= 50) { setState({ status: 'error', message: 'The check is taking too long. Please try again.' }); return; }
+        await new Promise((r) => setTimeout(r, 3000));
+        res = await fetch(`/api/check?id=${encodeURIComponent(id)}`);
+        data = await res.json();
+      }
       setState(res.ok ? { status: 'done', data } : { status: 'error', message: data.error || 'Something went wrong.' });
     } catch {
       setState({ status: 'error', message: 'Could not reach the fact-checker. Please try again.' });

@@ -1,6 +1,7 @@
 // Public "Check a claim" endpoint. Each check costs a Claude call with web search, so it is limited:
 // per visitor (FACTCHECK_PER_HOUR, default 5) and per day for the whole site (FACTCHECK_DAILY_LIMIT, default 100).
 // Repeated claims are answered from a 24-hour cache.
+import { randomUUID } from 'node:crypto';
 import { checkClaim } from '@/lib/factcheck';
 
 export const dynamic = 'force-dynamic';
@@ -10,6 +11,7 @@ const PER_HOUR = Number(process.env.FACTCHECK_PER_HOUR || 5);
 const PER_DAY = Number(process.env.FACTCHECK_DAILY_LIMIT || 100);
 const hits = new Map(); // ip -> [timestamps]
 const cache = new Map(); // normalized claim -> { at, result }
+const jobs = new Map(); // id -> { at, status: 'running' | 'done' | 'error', result?, error? }
 let day = { date: '', count: 0 };
 
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -39,17 +41,36 @@ export async function POST(request) {
   recent.push(now); hits.set(ip, recent); day.count++;
   if (hits.size > 5000) hits.clear();
 
+  // The check can take longer than the hosting proxy allows (60 s), so it runs in the background
+  // and the page polls GET /api/check?id=... for the result.
+  const id = randomUUID();
+  jobs.set(id, { at: now, status: 'running' });
+  if (jobs.size > 2000) jobs.delete(jobs.keys().next().value);
+  runCheck(id, claim, key);
+  return Response.json({ id, status: 'running' }, { status: 202 });
+}
+
+async function runCheck(id, claim, key) {
   try {
     const r = await checkClaim(claim);
-    if (!r) return Response.json({ error: 'We could not check this claim. Please try rephrasing it.' }, { status: 502 });
+    if (!r) { jobs.set(id, { at: Date.now(), status: 'error', error: 'We could not check this claim. Please try rephrasing it.' }); return; }
     const result = r.about_ai
       ? { claim, verdict: r.verdict, label: r.label, headline: r.headline, explanation: r.explanation, sources: r.sources, checkable: r.checkable, checkedAt: r.checkedAt }
       : { claim, notAi: true };
-    cache.set(key, { at: now, result });
+    cache.set(key, { at: Date.now(), result });
     if (cache.size > 1000) cache.delete(cache.keys().next().value);
-    return Response.json(result);
+    jobs.set(id, { at: Date.now(), status: 'done', result });
   } catch (e) {
     console.error('[check] failed', e.message);
-    return Response.json({ error: 'Something went wrong while checking. Please try again in a few minutes.' }, { status: 500 });
+    jobs.set(id, { at: Date.now(), status: 'error', error: 'Something went wrong while checking. Please try again in a few minutes.' });
   }
+}
+
+export async function GET(request) {
+  const id = new URL(request.url).searchParams.get('id') || '';
+  const job = jobs.get(id);
+  if (!job) return Response.json({ error: 'This check has expired. Please try again.' }, { status: 404 });
+  if (job.status === 'running') return Response.json({ status: 'running' });
+  if (job.status === 'error') return Response.json({ error: job.error }, { status: 500 });
+  return Response.json(job.result);
 }
