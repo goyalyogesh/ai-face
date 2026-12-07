@@ -210,3 +210,13 @@ a.btn { text-decoration: none; display: inline-block; }
   .checker { padding: 16px; }
   .checker-row { flex-direction: column-reverse; align-items: stretch; }
 }
+
+/* Mobile fixes: pills wrap onto lines instead of squashing; menu scrolls inside the header. */
+.tabs { flex-wrap: wrap; }
+.tabs a { white-space: nowrap; flex-shrink: 0; line-height: 1.4; }
+.bar > :first-child { flex-shrink: 0; }
+nav { min-width: 0; }
+.tool-group { scroll-margin-top: 16px; }
+@media (max-width: 760px) {
+  nav { mask-image: linear-gradient(to right, #000 85%, transparent); -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 24px; }
+}
