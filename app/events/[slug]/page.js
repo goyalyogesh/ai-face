@@ -44,7 +44,6 @@ export default async function Event({ params }) {
         <div><span>Cost</span><strong>{m.cost}</strong></div>
       </div>
       <p className="source-line"><a href={m.url} rel="nofollow noopener" target="_blank">Official event page and registration ↗</a></p>
-      <p className="disclosure">Found automatically and checked against the official page. Dates and details can change, so confirm on the organizer’s site before you go. AI Face is not affiliated with this event.</p>
       <JsonLd data={ld} />
     </article>
   );

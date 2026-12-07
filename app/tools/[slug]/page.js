@@ -35,7 +35,6 @@ export default async function Tool({ params }) {
       </div>
       {t.meta.website && <p className="source-line"><a href={t.meta.website} rel="nofollow noopener" target="_blank">Official website ↗</a></p>}
       <Body html={t.html} />
-      <p className="disclosure">This entry was researched with AI assistance from the sources listed and reviewed by a person. AI Face is not paid by any tool maker. Prices and policies change; check the official pages before you decide.</p>
       <JsonLd data={ld} />
     </article>
   );

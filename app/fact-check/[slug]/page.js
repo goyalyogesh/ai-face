@@ -34,7 +34,6 @@ export default async function FactCheckArticle({ params }) {
         <p className="verdict-head">{c.excerpt}</p>
       </div>
       <Body html={c.html} />
-      <p className="disclosure">Researched with AI assistance and reviewed by a person before publishing. Spotted an error? Tell us and we will correct it.</p>
       <JsonLd data={ld} />
     </article>
   );

@@ -54,7 +54,6 @@ export default function RootLayout({ children }) {
               <p>{TAGLINE}. A free, non-commercial educational project.</p>
             </div>
             <div>
-              <p>News summaries are written with AI assistance from the linked sources. Always check the original source for full details.</p>
               <p className="foot-links">
                 <Link href="/about">About and editorial policy</Link>
                 <Link href="/privacy">Privacy</Link>

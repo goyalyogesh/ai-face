@@ -50,7 +50,6 @@ export default async function Story({ params }) {
       <p className="source-line">
         Read the full story at <a href={item.source.url} rel="nofollow noopener" target="_blank">{item.source.name} ↗</a>
       </p>
-      <p className="disclosure">This summary was written with AI assistance from the source above. It may leave out details; the original article is the authority.</p>
       {more.length > 0 && (
         <aside className="more-box">
           <h2 className="section-title">More AI news</h2>

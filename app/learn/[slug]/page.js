@@ -39,7 +39,6 @@ export default async function Guide({ params }) {
           {g.meta.faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </section>
       )}
-      <p className="disclosure">This guide was drafted with AI assistance and reviewed by a person before publishing. It is general information, not professional advice.</p>
       <JsonLd data={ld} />
     </article>
   );

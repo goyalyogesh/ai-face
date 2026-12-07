@@ -59,7 +59,6 @@ export default function CheckForm() {
                 <ul>{d.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a></li>)}</ul>
               </>
             )}
-            <p className="disclosure">Checked automatically with AI and web search{d.cached ? ' (recent answer)' : ''}. Not reviewed by a person: read the sources before relying on it.</p>
           </div>
         )}
       </div>
