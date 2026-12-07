@@ -23,10 +23,11 @@ export default async function Tools() {
           <h2 className="section-title">{c}</h2>
           <div className="grid-cards">
             {list.map((t) => (
-              <article key={t.slug} className="tile">
+              <article key={t.slug} className="tile tile-link">
                 <p className="meta">{t.meta.canadian && <span className="tag tag-ca">Canadian</span>}<span className="tag">{t.meta.free ? 'Free option' : 'Paid'}</span></p>
                 <h3><Link href={`/tools/${t.slug}`}>{t.title}</Link></h3>
                 <p>{t.excerpt}</p>
+                <p className="tile-more" aria-hidden="true">See details <span>→</span></p>
               </article>
             ))}
           </div>
