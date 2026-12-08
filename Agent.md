@@ -171,3 +171,13 @@ Topics are tied to the season, when people search for them. They avoid repeating
 | Dec | AI in Canada this year: what changed for everyday Canadians | Year-end; reuses the news archive; good newsletter issue |
 
 Search demand is a judgement, not measured. Once Search Console has a few months of data, check which queries bring people in and reorder the calendar.
+
+### Checkpoint: June 2027
+
+The site is a 6-month experiment (agreed 8 December 2026). Running cost then: about US$10–15 a month in API credits plus hosting, and 2–3 hours a week. In June 2027, check GA4, Search Console, subscribers (`npm run content -- subscribers`) and cost (`npm run content -- usage 30`), then decide:
+
+| Result by June 2027 | Decision |
+|---|---|
+| 2,000+ visitors a month, or 200+ subscribers, or a grant or sponsor conversation started | Keep going and invest more |
+| Some growth, but below that | Autopilot: automatic news and events only, no monthly explainers (about $10 a month, no owner time) |
+| Almost no visitors | Shut down, or keep only as a portfolio piece |
