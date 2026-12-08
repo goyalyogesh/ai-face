@@ -224,16 +224,16 @@ nav { min-width: 0; }
 
 /* Clickable cards (tools directory): whole card links to the detail page. */
 .tile-link { position: relative; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.tile-link h3 { font-size: 22px; }
-.tile-link h3 a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.tile-link h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.tile-link :is(h2, h3) { font-size: 22px; }
+.tile-link :is(h2, h3) a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--red) 45%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tile-link :is(h2, h3) a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
 .tile-link .tile-more { margin-top: auto; padding-top: 14px; color: var(--red); font-weight: 600; font-size: 15px; }
 .tile-link .tile-more span { display: inline-block; transition: transform .15s; }
 .tile-link:hover { border-color: var(--red); box-shadow: 0 6px 20px rgba(20, 22, 31, 0.08); transform: translateY(-2px); }
-.tile-link:hover h3 a { color: var(--red); text-decoration-color: var(--red); }
+.tile-link:hover :is(h2, h3) a { color: var(--red); text-decoration-color: var(--red); }
 .tile-link:hover .tile-more span { transform: translateX(4px); }
 .tile-link:has(a:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
-.tile-link h3 a:focus-visible { outline: none; }
+.tile-link :is(h2, h3) a:focus-visible { outline: none; }
 
 /* News filters */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

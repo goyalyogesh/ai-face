@@ -20,10 +20,11 @@ export default async function Learn() {
       {guides.length ? (
         <div className="grid-cards">
           {guides.map((g) => (
-            <article key={g.slug} className="tile">
+            <article key={g.slug} className="tile tile-link">
               <p className="meta"><span className="tag">{g.meta.level || 'Beginner'}</span><span>{g.meta.audience}</span>{g.meta.minutes && <><span aria-hidden="true">·</span><span>{g.meta.minutes} min read</span></>}</p>
               <h2><Link href={`/learn/${g.slug}`}>{g.title}</Link></h2>
               <p>{g.excerpt}</p>
+              <p className="tile-more" aria-hidden="true">Read the guide <span>→</span></p>
             </article>
           ))}
         </div>

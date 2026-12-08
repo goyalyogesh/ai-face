@@ -139,3 +139,35 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 - **Two-step review** (`lib/summarize.js`): Haiku screens every candidate (`screenStory`, ~US$0.0003 each, up to `INGEST_MAX_SCREEN`=80); only stories passing `passesScreen` get the Opus review + summary (`reviewStory`, ~US$0.017 each, up to `INGEST_MAX_PER_RUN`=20). Opus still makes the final publish decision (`shouldPublish`).
 - **Cron routes answer at once (202)** and work in `after()`, since runs take longer than the 60 s proxy limit. Results: Hostinger Node.js runtime log, `[ingest]` / `[events]` lines.
 - **Usage log**: every Claude call is metered per feature in `lib/claude.js`; `lib/usage.js` saves daily totals (calls, tokens, searches, estimated US$) to a private WP page. Read with `npm run content -- usage [days]`. Features: news-screen, news-write, fact-check, fact-check-article, events, learn, tools.
+
+## 8e. Growth plan (agreed 8 December 2026)
+
+Goal: be the trusted plain-language AI site for Canadians, not another general AI news feed. Priorities, in order:
+
+1. One Canadian explainer a month (calendar below). Claude drafts with `npm run content -- guides "topic"`; the owner checks facts, adds local detail, then publishes. Roughly 1 to 2 hours a month.
+2. Make the newsletter real: choose Buttondown or MailerLite (free tier), then send a weekly digest built automatically from that week's stories.
+3. Pick one main audience: families and seniors (recommended), small business, or students. Not decided yet.
+4. Promote the fact-checker to libraries and local media as a public service, to earn links.
+
+Targets for 6 to 12 months: a few thousand visitors a month and a few hundred subscribers, then apply for small grants and approach a first sponsor.
+
+### Explainer calendar 2027
+
+Topics are tied to the season, when people search for them. They avoid repeating the 8 existing Learn guides (what is AI, chatbot privacy, scams/deepfakes, small business, prompts, jobs, kids/teens, glossary). Recheck facts marked "verify" before drafting.
+
+| Month | Explainer | Why then |
+|---|---|---|
+| Jan | Ontario job ads must now say if AI screens you: what it means for job seekers, and how to apply when software reads your résumé (in force since 1 January 2026, employers with 25+ staff) | New-year job hunting |
+| Feb | AI tax scams: how to tell the real CRA from a fake call, text or website | Tax season opens |
+| Mar | A family plan against AI voice-clone "emergency" calls: safe words, call-back rules, where to report (CAFC 1-888-495-8501) | Fraud Prevention Month |
+| Apr | Does Canada have AI laws? What actually protects you (no federal AI act; Bills C-34 and C-36, privacy law, provincial rules; verify status) | Tax season over; evergreen and update yearly |
+| May | Your privacy rights and AI: how to ask a company what it did with your data, and how to opt out of AI training | Privacy is a constant search topic |
+| Jun | Made in Canada AI: Cohere, Mila, Vector and others, and what Canada actually builds | National AI strategy anniversary; Canada Day lead-in |
+| Jul | How well does AI handle French and bilingual life in Canada? | Summer, lighter topic; good for Quebec readers |
+| Aug | AI rules at Canadian schools and universities: what students can and cannot use (verify current policies) | Back to school |
+| Sep | Free and low-cost AI tools for Canadian students, and what they do with your data | First weeks of term |
+| Oct | AI note-takers at your doctor's office: what they do, and can you say no? (verify provincial programs) | Before flu-season appointments |
+| Nov | Holiday shopping: fake AI-made stores, reviews and deals, and how to check before you buy | Black Friday; Cyber Centre warns every year |
+| Dec | AI in Canada this year: what changed for everyday Canadians | Year-end; reuses the news archive; good newsletter issue |
+
+Search demand is a judgement, not measured. Once Search Console has a few months of data, check which queries bring people in and reorder the calendar.
