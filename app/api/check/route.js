@@ -5,6 +5,7 @@
 import { randomUUID } from 'node:crypto';
 import { checkClaim } from '@/lib/factcheck';
 import { turnstileEnabled, verifyTurnstile } from '@/lib/turnstile';
+import { saveUsage } from '@/lib/usage';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -69,6 +70,8 @@ async function runCheck(id, claim, key) {
   } catch (e) {
     console.error('[check] failed', e.message);
     jobs.set(id, { at: Date.now(), status: 'error', error: 'Something went wrong while checking. Please try again in a few minutes.' });
+  } finally {
+    await saveUsage();
   }
 }
 

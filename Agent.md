@@ -132,3 +132,10 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 - **Funders**: add to `FUNDERS` in `lib/site.js`; listed publicly on `/support#funders`. Update the About page "Funding and independence" text when the first funder joins.
 - **Grant-readiness pages**: `/support` (ways to help, sponsorship, independence policy, funders), `/standards` (editorial standards + corrections policy), live "By the numbers" stats (`lib/stats.js`) on `/about` and `/support`.
 - **Corrections on news stories**: add `<p class="correction">Correction, 8 Dec 2026: …</p>` to the post body in WordPress; it shows on the story page. Learn/Tools/Fact-check bodies: just add the paragraph with the same class.
+
+## 8d. Cost controls (news pipeline and usage log)
+
+- **News runs once a day** at 7 am Eastern (Hostinger cron `0 12 * * *` UTC, i.e. 7 am EST / 8 am EDT).
+- **Two-step review** (`lib/summarize.js`): Haiku screens every candidate (`screenStory`, ~US$0.0003 each, up to `INGEST_MAX_SCREEN`=80); only stories passing `passesScreen` get the Opus review + summary (`reviewStory`, ~US$0.017 each, up to `INGEST_MAX_PER_RUN`=20). Opus still makes the final publish decision (`shouldPublish`).
+- **Cron routes answer at once (202)** and work in `after()`, since runs take longer than the 60 s proxy limit. Results: Hostinger Node.js runtime log, `[ingest]` / `[events]` lines.
+- **Usage log**: every Claude call is metered per feature in `lib/claude.js`; `lib/usage.js` saves daily totals (calls, tokens, searches, estimated US$) to a private WP page. Read with `npm run content -- usage [days]`. Features: news-screen, news-write, fact-check, fact-check-article, events, learn, tools.

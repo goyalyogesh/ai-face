@@ -21,4 +21,21 @@ else if (cmd === 'subscribers') {
   rows.forEach((r) => console.log([r.email, r.status, r.consentAt, r.source, r.consent].map(q).join(',')));
 }
 else if (cmd === 'events') console.log(JSON.stringify(await runEvents({ log }), null, 2));
-else console.log('usage: npm run content -- guides|tools|factcheck "claim"|events|subscribers');
+else if (cmd === 'usage') {
+  const { readUsage } = await import('../lib/usage.js');
+  const log = await readUsage();
+  const days = Object.keys(log).sort().slice(-(Number(args[0]) || 14));
+  if (!days.length) console.log('No usage recorded yet.');
+  let total = 0;
+  for (const d of days) {
+    const f = log[d];
+    const sum = Object.values(f).reduce((a, u) => a + u.cost, 0);
+    total += sum;
+    console.log(`${d}  US$${sum.toFixed(2)}  ` + Object.entries(f).map(([k, u]) => `${k}: ${u.calls} calls $${u.cost.toFixed(2)}`).join(' | '));
+  }
+  if (days.length) console.log(`Total for ${days.length} days: US$${total.toFixed(2)} (estimate from list prices)`);
+}
+else console.log('usage: npm run content -- guides|tools|factcheck "claim"|events|subscribers|usage [days]');
+
+// Record what this run cost in the daily usage log.
+await (await import('../lib/usage.js')).saveUsage();
