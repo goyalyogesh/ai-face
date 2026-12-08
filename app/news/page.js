@@ -10,5 +10,5 @@ export const metadata = pageMeta({
 });
 
 export default async function News() {
-  return <NewsList current="all" title="AI news" intro="The latest AI stories, summarized in plain language with a note on why each one matters." items={await listNews({ limit: 60 })} />;
+  return <NewsList current="all" title="AI news" intro="The latest AI stories, summarized in plain language with a note on why each one matters." items={await listNews({ limit: 100 })} />;
 }

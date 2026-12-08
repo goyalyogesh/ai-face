@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import NewsCard from '@/components/NewsCard';
+import NewsFilters from '@/components/NewsFilters';
 
 export default function NewsList({ title, intro, items, current }) {
   return (
@@ -10,7 +10,7 @@ export default function NewsList({ title, intro, items, current }) {
         <Link href="/news" aria-current={current === 'all' ? 'page' : undefined}>All</Link>
         <Link href="/canada" aria-current={current === 'canada' ? 'page' : undefined}>Canada</Link>
       </p>
-      {items.length ? <div className="list">{items.map((i) => <NewsCard key={i.slug} item={i} />)}</div> : <p>No stories yet.</p>}
+      {items.length ? <NewsFilters items={items} showCanada={current !== 'canada'} /> : <p>No stories yet.</p>}
     </section>
   );
 }

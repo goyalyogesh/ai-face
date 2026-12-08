@@ -10,5 +10,5 @@ export const metadata = pageMeta({
 });
 
 export default async function Canada() {
-  return <NewsList current="canada" title="Canadian AI news" intro="AI stories from Canada, or that clearly affect people in Canada." items={await listNews({ limit: 60, canadian: true })} />;
+  return <NewsList current="canada" title="Canadian AI news" intro="AI stories from Canada, or that clearly affect people in Canada." items={await listNews({ limit: 100, canadian: true })} />;
 }
