@@ -123,3 +123,12 @@ Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type 
 - Google Search Console: verified by DNS TXT record (added 6 December 2026; do not remove). Submit `/sitemap.xml` and `/news-sitemap.xml`.
 - Review and publish the Learn guides, Tools entries in WordPress drafts.
 - Phase 3: weekly digest / newsletter.
+
+## 8c. Funding readiness (newsletter, donations, sponsors, grants)
+
+- **Newsletter signup**: `components/NewsletterForm.js` -> `POST /api/subscribe` -> `lib/subscribers.js`. Each subscriber is a PRIVATE WordPress post in category "Subscribers" with a CASL consent record (email, consent wording, timestamp, source page). Honeypot + 5/hour per IP. Nothing is emailed yet. Export CSV for an email service: `npm run content -- subscribers`. Forms on home, every news story, `/newsletter`, `/support`.
+- **Donations**: set `DONATE_URL` env var (Stripe Payment Link / PayPal / Ko-fi) and rebuild; the Donate button on `/support` appears automatically.
+- **Sponsors**: add to `SPONSORS` in `lib/site.js`. `components/SponsorNote.js` shows a labelled "Supported by" credit (rel="sponsored") ONLY in `SPONSOR_SECTIONS` (learn, events, newsletter). Never Tools, Fact-check or news (independence policy on `/support#independence`).
+- **Funders**: add to `FUNDERS` in `lib/site.js`; listed publicly on `/support#funders`. Update the About page "Funding and independence" text when the first funder joins.
+- **Grant-readiness pages**: `/support` (ways to help, sponsorship, independence policy, funders), `/standards` (editorial standards + corrections policy), live "By the numbers" stats (`lib/stats.js`) on `/about` and `/support`.
+- **Corrections on news stories**: add `<p class="correction">Correction, 8 Dec 2026: …</p>` to the post body in WordPress; it shows on the story page. Learn/Tools/Fact-check bodies: just add the paragraph with the same class.

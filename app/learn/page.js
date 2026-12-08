@@ -1,3 +1,4 @@
+import SponsorNote from '@/components/SponsorNote';
 import Link from 'next/link';
 import { listContent } from '@/lib/content';
 import { pageMeta } from '@/lib/site';
@@ -15,6 +16,7 @@ export default async function Learn() {
     <section className="wrap section">
       <h1 className="page-title">Learn</h1>
       <p className="page-intro">Short, practical guides to AI for everyday life, work and small business. No jargon, no hype.</p>
+      <SponsorNote section="learn" />
       {guides.length ? (
         <div className="grid-cards">
           {guides.map((g) => (

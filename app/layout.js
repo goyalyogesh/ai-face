@@ -51,11 +51,14 @@ export default function RootLayout({ children }) {
           <div className="wrap foot">
             <div>
               <p className="foot-name">{NAME}</p>
-              <p>{TAGLINE}. A free, non-commercial educational project.</p>
+              <p>{TAGLINE}. A free, ad-free public-education project.</p>
             </div>
             <div>
               <p className="foot-links">
-                <Link href="/about">About and editorial policy</Link>
+                <Link href="/newsletter">Newsletter</Link>
+                <Link href="/support">Support us</Link>
+                <Link href="/about">About</Link>
+                <Link href="/standards">Editorial standards</Link>
                 <Link href="/privacy">Privacy</Link>
                 <a href="/feed.xml">RSS</a>
                 <CookieSettings />

@@ -1,3 +1,4 @@
+import SponsorNote from '@/components/SponsorNote';
 import Link from 'next/link';
 import { upcomingEvents } from '@/lib/events';
 import { pageMeta, formatDay } from '@/lib/site';
@@ -18,6 +19,7 @@ export default async function Events() {
     <section className="wrap section">
       <h1 className="page-title">Upcoming AI events in Canada</h1>
       <p className="page-intro">Conferences, meetups, workshops and webinars about AI, updated every week. Always confirm details on the official event page.</p>
+      <SponsorNote section="events" />
       {events.length ? Object.entries(byMonth).map(([m, list]) => (
         <div key={m} className="event-month">
           <h2 className="section-title">{m}</h2>

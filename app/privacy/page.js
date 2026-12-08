@@ -21,6 +21,7 @@ export default function Privacy() {
         ) : (
           <li><strong>No analytics cookies.</strong> We do not currently use analytics or tracking cookies.</li>
         )}
+        <li><strong>Newsletter.</strong> If you sign up for our weekly email, we keep your email address and a record of your consent (the date, the page you signed up on and the wording you agreed to), as Canada’s anti-spam law requires. We use it only to send the newsletter. When we start sending, we may use an email service provider to deliver it, which will process your address for that purpose only. You can unsubscribe at any time with the link in each email, or by emailing us, and we will delete your address.</li>
         <li><strong>Fact-check tool.</strong> The claim you type is sent to an AI model (Claude, by Anthropic) and used in web searches to check it. Do not include personal information in a claim. To stop automated abuse, the tool uses Cloudflare Turnstile, which checks that a person is using the page. Cloudflare processes technical information such as your IP address and browser details for this check, possibly outside Canada; it does not use it for advertising.</li>
       </ul>
 

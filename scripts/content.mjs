@@ -13,5 +13,12 @@ const log = (m) => console.log(m);
 if (cmd === 'guides') console.log(await draftGuides(args.length ? args : STARTER_TOPICS, log));
 else if (cmd === 'tools') console.log(await draftTools(args.length ? args : STARTER_TOOLS, log));
 else if (cmd === 'factcheck' && args[0]) console.log(await draftFactCheck(args.join(' ')));
+else if (cmd === 'subscribers') {
+  const { listSubscribers } = await import('../lib/subscribers.js');
+  const rows = await listSubscribers();
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  console.log(['email', 'status', 'consent_at', 'source', 'consent_text'].join(','));
+  rows.forEach((r) => console.log([r.email, r.status, r.consentAt, r.source, r.consent].map(q).join(',')));
+}
 else if (cmd === 'events') console.log(JSON.stringify(await runEvents({ log }), null, 2));
-else console.log('usage: npm run content -- guides|tools|factcheck "claim"|events');
+else console.log('usage: npm run content -- guides|tools|factcheck "claim"|events|subscribers');

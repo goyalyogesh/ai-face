@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Meta } from '@/components/NewsCard';
+import NewsletterForm from '@/components/NewsletterForm';
 import { getNews, listNews } from '@/lib/news';
 import { SITE, NAME, clip, pageMeta } from '@/lib/site';
 
@@ -50,6 +51,12 @@ export default async function Story({ params }) {
       <p className="source-line">
         Read the full story at <a href={item.source.url} rel="nofollow noopener" target="_blank">{item.source.name} ↗</a>
       </p>
+      {item.correction && <p className="correction">{item.correction}</p>}
+      <aside className="nl-inline">
+        <h2>Get AI news like this once a week</h2>
+        <p>One short, free email with the stories that matter to Canadians.</p>
+        <NewsletterForm source="news-story" compact />
+      </aside>
       {more.length > 0 && (
         <aside className="more-box">
           <h2 className="section-title">More AI news</h2>

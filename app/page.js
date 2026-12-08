@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import NewsCard from '@/components/NewsCard';
+import NewsletterForm from '@/components/NewsletterForm';
 import { listNews } from '@/lib/news';
 import { TAGLINE, SECTIONS, formatDay } from '@/lib/site';
 import { upcomingEvents } from '@/lib/events';
@@ -61,6 +62,16 @@ export default async function Home() {
       ) : (
         <section className="wrap section"><p>The first stories are on their way. Check back soon.</p></section>
       )}
+
+      <section className="nl-band">
+        <div className="wrap nl-band-inner">
+          <div>
+            <h2>AI news for Canadians, once a week</h2>
+            <p>One short, free email: the stories that matter, a practical guide and upcoming events. No hype, no spam.</p>
+          </div>
+          <NewsletterForm source="home" compact />
+        </div>
+      </section>
 
       <section className="coming">
         <div className="wrap">
