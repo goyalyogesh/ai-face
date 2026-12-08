@@ -1,8 +1,10 @@
 // Public "Check a claim" endpoint. Each check costs a Claude call with web search, so it is limited:
 // per visitor (FACTCHECK_PER_HOUR, default 5) and per day for the whole site (FACTCHECK_DAILY_LIMIT, default 100).
-// Repeated claims are answered from a 24-hour cache.
+// Repeated claims are answered from a 24-hour cache. When Turnstile keys are set, every request must
+// carry a valid Cloudflare Turnstile token (human check) before anything else runs.
 import { randomUUID } from 'node:crypto';
 import { checkClaim } from '@/lib/factcheck';
+import { turnstileEnabled, verifyTurnstile } from '@/lib/turnstile';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -27,11 +29,15 @@ export async function POST(request) {
   const claim = String(body.claim || '').replace(/\s+/g, ' ').trim();
   if (claim.length < 10 || claim.length > 300) return Response.json({ error: 'Please enter a claim between 10 and 300 characters.' }, { status: 400 });
 
+  const ip = ipOf(request);
+  if (turnstileEnabled() && !(await verifyTurnstile(body.token, ip))) {
+    return Response.json({ error: 'Please complete the "I am human" check and try again.' }, { status: 403 });
+  }
+
   const key = norm(claim);
   const cached = cache.get(key);
   if (cached && Date.now() - cached.at < 86400e3) return Response.json({ ...cached.result, cached: true });
 
-  const ip = ipOf(request);
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
   if (recent.length >= PER_HOUR) return Response.json({ error: 'You have reached the limit of checks for this hour. Please try again later.' }, { status: 429 });

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import CheckForm from '@/components/CheckForm';
 import { listContent } from '@/lib/content';
 import { pageMeta, formatDate } from '@/lib/site';
+import { turnstileSiteKey } from '@/lib/turnstile';
 
 export const revalidate = 300;
 export const metadata = pageMeta({
@@ -16,7 +17,7 @@ export default async function FactCheck() {
     <section className="wrap narrow section">
       <h1 className="page-title">AI fact-check</h1>
       <p className="page-intro">Heard something about AI that sounds too good, too scary or too strange to be true? Check it here. The tool searches the web, reads the sources and gives a plain verdict with links.</p>
-      <CheckForm />
+      <CheckForm siteKey={turnstileSiteKey()} />
       <h2 className="section-title fc-list-title">Our fact-checks</h2>
       {checks.length ? (
         <div className="list">

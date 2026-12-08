@@ -10,7 +10,7 @@ export default function Privacy() {
   return (
     <article className="wrap narrow section prose">
       <h1 className="page-title">Privacy policy</h1>
-      <p>Last updated: 6 December 2026</p>
+      <p>Last updated: 8 December 2026</p>
       <p>{NAME} (aiface.ca) is a free, non-commercial educational website. We do not sell, rent or share personal information, show advertising, or ask you to create an account.</p>
 
       <h2>What we collect</h2>
@@ -21,13 +21,14 @@ export default function Privacy() {
         ) : (
           <li><strong>No analytics cookies.</strong> We do not currently use analytics or tracking cookies.</li>
         )}
+        <li><strong>Fact-check tool.</strong> The claim you type is sent to an AI model (Claude, by Anthropic) and used in web searches to check it. Do not include personal information in a claim. To stop automated abuse, the tool uses Cloudflare Turnstile, which checks that a person is using the page. Cloudflare processes technical information such as your IP address and browser details for this check, possibly outside Canada; it does not use it for advertising.</li>
       </ul>
 
       <h2>Links to other websites</h2>
       <p>Each story links to its original source. Those websites have their own privacy policies, which apply once you leave {NAME}.</p>
 
       <h2>How content is produced</h2>
-      <p>Summaries are written with the help of an AI model (Claude, by Anthropic) from publicly available news articles. No information about visitors is sent to the AI model.</p>
+      <p>Summaries are written with the help of an AI model (Claude, by Anthropic) from publicly available news articles. Apart from claims you choose to submit to the fact-check tool, no information about visitors is sent to the AI model.</p>
 
       <h2>Your rights</h2>
       <p>Under Canadian privacy law (PIPEDA, and Quebec’s Law 25 for Quebec residents) you can ask what personal information we hold about you and ask us to correct or delete it.{CONTACT_EMAIL && <> Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}</p>
