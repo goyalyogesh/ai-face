@@ -12,7 +12,7 @@ export default function Newsletter() {
   return (
     <section className="wrap narrow section">
       <h1 className="page-title">The AI Face weekly email</h1>
-      <p className="page-intro">One short email a week with the AI news that matters to people in Canada, explained in plain language. Free, no hype, and easy to unsubscribe from.</p>
+      <p className="page-intro">One short email a week with the AI news that matters to people in Canada, explained in plain language. Free, no hype, and easy to unsubscribe from. The first issue is coming soon: sign up now to get it.</p>
       <div className="nl-box">
         <h2>What you get each week</h2>
         <ul className="nl-list">

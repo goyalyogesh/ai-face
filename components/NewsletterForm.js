@@ -23,7 +23,7 @@ export default function NewsletterForm({ source = 'site', compact = false }) {
   }
 
   if (state.status === 'done') {
-    return <p className="nl-done" role="status">Thanks, you are on the list. We will email you when the next issue goes out.</p>;
+    return <p className="nl-done" role="status">Thanks, you are on the list. The newsletter is launching soon, and we will email you when the first issue goes out.</p>;
   }
   return (
     <form className={compact ? 'nl-form nl-compact' : 'nl-form'} onSubmit={submit}>
