@@ -58,13 +58,11 @@ One-time backfill: `INGEST_MAX_AGE_HOURS=168 INGEST_MAX_PER_RUN=40 npm run inges
 
 ### Publishing
 
-A git push does **not** publish. Deploy a clean copy of the committed code (keeps `data/`, `.next/` and secrets out):
+A push to `main` on GitHub publishes. Hostinger is linked to `goyalyogesh/ai-face` (branch `main`, set up 9 December 2026) and builds and deploys aiface.ca on every push, using the build settings stored for the site (nodejs, appType `next`, Node 22, npm, buildScript `build`, outputDirectory `.next`). Environment variables stay in hPanel.
 
-```bash
-rm -rf /tmp/aiface-deploy && mkdir /tmp/aiface-deploy && git archive HEAD | tar -x -C /tmp/aiface-deploy
-```
+So: run `npm run build` locally first, and only push to `main` what is ready to go live. After a push, poll the Hostinger MCP tool `hosting_get-deployment` (domain `aiface.ca`) until the build is completed, then check the live pages. A failed build leaves the previous version live; the failure comes back with its logs.
 
-Then Hostinger MCP `hosting_deploy`: domain `aiface.ca`, path that folder, type `nodejs`, appType `next`, nodeVersion 22, packageManager `npm`, buildScript `build`, outputDirectory `.next`, and a `message`. Poll `hosting_get-deployment` until completed, then check the live pages.
+To deploy without pushing (rare), `hosting_deploy` with a local folder still works; the next push replaces it.
 
 ### Live setup (Hostinger account u178721135, order 1010489094)
 
